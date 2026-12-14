@@ -186,6 +186,17 @@ body.final #marca { opacity: 0; }
   opacity: .75;
   text-shadow: 1px 1px 0 #000;
 }
+#twitter {
+  position: absolute;
+  top: 26px; right: 12px;
+  z-index: 11;
+  font: 700 11px/1 "Courier New", monospace;
+  color: #ffb21c;
+  text-decoration: none;
+  text-shadow: 1px 1px 0 #000;
+  opacity: .85;
+}
+#twitter:hover { opacity: 1; text-decoration: underline; }
 #vivo {
   position: absolute;
   top: 10px; left: 12px;
