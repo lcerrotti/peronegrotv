@@ -1,0 +1,82 @@
+# PeronegroTV
+
+Canal de memes con IA las 24 horas, en loop y **sincronizado para todos**: la página usa la hora actual para saber qué video toca y en qué segundo, así que no necesita servidor.
+
+## Cambiar los títulos
+
+Todo está en `videos.json`. Cada bloque es un video, en el orden en que salen al aire:
+
+```json
+{
+  "archivo": "videos/video01.mp4",
+  "artista": "Nombre del artista",
+  "cancion": "Nombre de la canción",
+  "album": "Álbum (opcional)",
+  "anio": 1987,
+  "sello": "Sello (opcional)",
+  "director": "Director (opcional)"
+}
+```
+
+Los campos que dejes vacíos (`""`) no aparecen en el banner. La duración se lee sola del video.
+Ojo con las comas: entre bloque y bloque va una coma, y después del último no.
+
+## Agregar más videos
+
+1. Copiá el `.mp4` en `videos/` con un nombre sin espacios, por ejemplo `video14.mp4`.
+2. Agregá un bloque en `videos.json` con `"archivo": "videos/video14.mp4"`.
+3. Subí los cambios a GitHub (ver más abajo).
+
+Para cambiar el orden, mové los bloques. Para sacar un video, borrá su bloque.
+
+### Comprimir los videos
+
+GitHub no acepta archivos de más de 100 MB. Con esto quedan livianos en 720p:
+
+```powershell
+ffmpeg -i original.mp4 -vf "scale=-2:720" -c:v libx264 -crf 26 -preset slow -c:a aac -b:a 128k -movflags +faststart videos/mi-meme.mp4
+```
+
+## Probar en tu compu
+
+```powershell
+python servidor.py
+```
+
+Después abrí http://localhost:8080. Si abrís `index.html` con doble clic no funciona, porque el navegador bloquea la lectura de `videos.json`. Usá `servidor.py` y no `python -m http.server`, porque ese no deja saltar dentro del video y se desincroniza.
+
+## Publicar en GitHub Pages
+
+1. Creá un repo público llamado `peronegrotv` en https://github.com/new (cuenta `lcerrotti`).
+2. Subí los archivos:
+
+```powershell
+git init
+git add .
+git commit -m "PeronegroTV al aire"
+git branch -M main
+git remote add origin https://github.com/lcerrotti/peronegrotv.git
+git push -u origin main
+```
+
+3. En el repo, andá a **Settings → Pages**, elegí **Deploy from a branch**, branch `main`, carpeta `/ (root)` y guardá.
+4. En uno o dos minutos queda en **https://lcerrotti.github.io/peronegrotv/**
+
+Cada vez que cambies títulos o agregues videos:
+
+```powershell
+git add .
+git commit -m "Nueva programación"
+git push
+```
+
+En uno o dos minutos se actualiza la página.
+
+## Atajos
+
+- **F** o doble clic: pantalla completa
+- **M**: silenciar
+
+## Ajustes
+
+Al principio de `canal.js`, en `CONFIG`, podés cambiar cuándo aparece y se va el banner, cuánto dura la pantalla de "A continuación" y cuántos temas muestra.

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PeronegroTV</title>
+  <meta name="description" content="PNTV · Peronegro Television. Memes con IA las 24 horas.">
+  <meta property="og:title" content="PeronegroTV">
+  <meta property="og:description" content="Memes con IA las 24 horas, en vivo para todos.">
+  <meta property="og:image" content="assets/fondo.jpg">
+  <link rel="icon" href="assets/logo-marca.png">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <!-- Pantalla de entrada -->
+  <div id="entrada">
+    
+    <button id="sintonizar">▶ SINTONIZAR</button>
+    <p id="estado-carga">Cargando programación…</p>
+  </div>
+
+  <!-- Canal -->
+  <div id="tv" hidden>
+    <div id="pantalla">
+      <video id="video" playsinline preload="auto"></video>
+      <canvas id="estatica"></canvas>
+    </div>
+
+    <!-- Banner clásico con los créditos -->
+    <div id="banner">
+      <div class="b-artista"></div>
+      <div class="b-cancion"></div>
+      <div class="b-album"></div>
+      <div class="b-sello"></div>
+      <div class="b-director"></div>
+    </div>
+
+    <!-- A continuación -->
+    <aside id="proximos">
+      <h2>A CONTINUACIÓN</h2>
+      <ol id="lista-proximos"></ol>
+    </aside>
+
+    <img id="marca" src="assets/logo-marca.png" alt="">
+    <div id="hora"></div>
+    <div id="vivo">● EN VIVO</div>
+    <div class="scanlines"></div>
+  </div>
+
+  <script src="canal.js"></script>
+</body>
+</html>

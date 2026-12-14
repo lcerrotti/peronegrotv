@@ -1,0 +1,119 @@
+[
+  {
+    "archivo": "videos/video01.mp4",
+    "artista": "Charly y los Umpalumpas",
+    "cancion": "Juan Grabois Lechón",
+    "album": "La Fábrica de Planes",
+    "anio": 1984,
+    "sello": "PNTV Records",
+    "director": "Una IA"
+  },
+  {
+    "archivo": "videos/video02.mp4",
+    "artista": "Malafama",
+    "cancion": "Hay que piolar a Máximo",
+    "album": "Cepo al Corazón",
+    "anio": 2001,
+    "sello": "PNTV Records",
+    "director": "Una IA"
+  },
+  {
+    "archivo": "videos/video03.mp4",
+    "artista": "Los Pioladores de Ricota",
+    "cancion": "Los kukitas saben que...",
+    "album": "Inflación de Amor",
+    "anio": 1991,
+    "sello": "PNTV Records",
+    "director": "Una IA"
+  },
+  {
+    "archivo": "videos/video04.mp4",
+    "artista": "Los Pioladores de Ricota",
+    "cancion": "La GVPPPPPPPP",
+    "album": "Emisión Sin Respaldo",
+    "anio": 1993,
+    "sello": "PNTV Records",
+    "director": "Una IA"
+  },
+  {
+    "archivo": "videos/video05.mp4",
+    "artista": "LaGVPuerca",
+    "cancion": "Los gatos no paran de llegar",
+    "album": "Licuadora de Pesos",
+    "anio": 2019,
+    "sello": "PNTV Records",
+    "director": "Una IA"
+  },
+  {
+    "archivo": "videos/video06.mp4",
+    "artista": "GPV Forever",
+    "cancion": "Mil años de la GVP",
+    "album": "Déficit Cero",
+    "anio": 2024,
+    "sello": "PNTV Records",
+    "director": "Una IA"
+  },
+  {
+    "archivo": "videos/video07.mp4",
+    "artista": "Coolio-GPV",
+    "cancion": "PeroGangsta's Paradise",
+    "album": "Plan Platita",
+    "anio": 1995,
+    "sello": "PNTV Records",
+    "director": "Una IA"
+  },
+  {
+    "archivo": "videos/video08.mp4",
+    "artista": "AC / GVP",
+    "cancion": "Kukita llegó tu piolador",
+    "album": "Highway to Superávit",
+    "anio": 1979,
+    "sello": "PNTV Records",
+    "director": "Una IA"
+  },
+  {
+    "archivo": "videos/video09.mp4",
+    "artista": "La Orden Caputo",
+    "cancion": "Polenta en el fuego",
+    "album": "Motosierra Sinfónica",
+    "anio": 2023,
+    "sello": "PNTV Records",
+    "director": "Una IA"
+  },
+  {
+    "archivo": "videos/video10.mp4",
+    "artista": "Kuka Rata",
+    "cancion": "Reventar al Peronegro",
+    "album": "Magos de la Emisión",
+    "anio": 1990,
+    "sello": "PNTV Records",
+    "director": "Una IA"
+  },
+  {
+    "archivo": "videos/video11.mp4",
+    "artista": "Caldero de Polenta",
+    "cancion": "Necesito poderlos piolar",
+    "album": "Polenta, Sangre y Ajuste",
+    "anio": 1986,
+    "sello": "PNTV Records",
+    "director": "Una IA"
+  },
+  {
+    "archivo": "videos/video12.mp4",
+    "artista": "aKme marca",
+    "cancion": "Hervimó Polenta",
+    "album": "Sin Cepo No Hay Paraíso",
+    "anio": 2010,
+    "sello": "PNTV Records",
+    "director": "Una IA"
+  },
+  {
+    "archivo": "videos/video13.mp4",
+    "artista": "Los Enanitos Violetas",
+    "cancion": "Tendremos Javo por 100 años más",
+    "album": "Riesgo País Cero",
+    "anio": 1987,
+    "sello": "PNTV Records",
+    "director": "Una IA"
+  }
+]
