@@ -80,3 +80,11 @@ En uno o dos minutos se actualiza la página.
 ## Ajustes
 
 Al principio de `canal.js`, en `CONFIG`, podés cambiar cuándo aparece y se va el banner, cuánto dura la pantalla de "A continuación" y cuántos temas muestra.
+
+## Nuestras canciones
+
+`canciones.html` muestra las dos presentaciones (`videos/promo1.mp4` y `videos/promo2.mp4`) y abajo todos los temas de `videos.json` para reproducirlos uno por uno. Las miniaturas están en `assets/miniaturas/` con el mismo nombre que cada video. Si agregás un tema nuevo, generá su miniatura:
+
+```powershell
+ffmpeg -ss 30 -i videos/video16.mp4 -frames:v 1 -vf "scale=480:270:force_original_aspect_ratio=increase,crop=480:270" assets/miniaturas/video16.jpg
+```

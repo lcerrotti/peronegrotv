@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nuestras canciones · PeronegroTV</title>
+  <meta name="description" content="Todos los temas de PNTV · Peronegro Television.">
+  <meta property="og:title" content="Nuestras canciones · PeronegroTV">
+  <meta property="og:image" content="assets/fondo.jpg">
+  <link rel="icon" href="assets/logo-marca.png">
+  <link rel="stylesheet" href="canciones.css">
+</head>
+<body>
+  <header>
+    <a href="./" class="logo"><img src="assets/logo-marca.png" alt="PNTV"></a>
+    <h1 class="sticker titulo">NUESTRAS <b>CANCIONES</b></h1>
+    <a href="./" class="sticker volver">◀ VOLVER A LA TELE</a>
+  </header>
+
+  <main>
+    <!-- Presentación principal: las promos -->
+    <section class="destacado">
+      <div class="pestanas" id="pestanas"></div>
+      <div class="marco">
+        <video id="promo" controls playsinline preload="metadata"></video>
+      </div>
+    </section>
+
+    <!-- Todas las canciones -->
+    <h2 class="sticker subtitulo">ELEGÍ UN TEMA</h2>
+    <ol class="grilla" id="grilla"></ol>
+  </main>
+
+  <footer>
+    <a href="https://x.com/lcerrottii" target="_blank" rel="noopener">@lcerrottii</a> · PNTV Records · Todos los temas hechos con IA
+  </footer>
+
+  <!-- Reproductor de un tema -->
+  <div id="reproductor" hidden>
+    <div class="rep-fondo" data-cerrar></div>
+    <div class="rep-caja">
+      <button class="rep-cerrar sticker" data-cerrar aria-label="Cerrar">✕</button>
+      <div class="rep-pantalla">
+        <video id="tema" controls playsinline></video>
+        <div id="banner">
+          <div class="b-artista"></div>
+          <div class="b-cancion"></div>
+          <div class="b-album"></div>
+          <div class="b-sello"></div>
+          <div class="b-director"></div>
+        </div>
+        <img class="rep-marca" src="assets/logo-marca.png" alt="">
+      </div>
+      <div class="rep-nav">
+        <button class="sticker" id="anterior">◀ ANTERIOR</button>
+        <span id="rep-num"></span>
+        <button class="sticker" id="siguiente">SIGUIENTE ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="canciones.js"></script>
+</body>
+</html>

@@ -20,7 +20,8 @@ html, body {
   justify-content: flex-end;
   padding-bottom: 6vh;
 }
-#sintonizar {
+.botones { display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; }
+#sintonizar, #ir-canciones {
   font: 900 clamp(20px, 3vw, 32px)/1 Impact, "Arial Black", sans-serif;
   letter-spacing: .08em;
   padding: .7em 1.6em;
@@ -31,8 +32,9 @@ html, body {
   cursor: pointer;
   transition: transform .1s, box-shadow .1s;
 }
-#sintonizar:hover { transform: translate(-2px,-2px); box-shadow: 8px 8px 0 #111; }
-#sintonizar:active { transform: translate(4px,4px); box-shadow: 2px 2px 0 #111; }
+#ir-canciones { background: #e01ee0; color: #fff; text-decoration: none; text-shadow: 2px 2px 0 #111; }
+#sintonizar:hover, #ir-canciones:hover { transform: translate(-2px,-2px); box-shadow: 8px 8px 0 #111; }
+#sintonizar:active, #ir-canciones:active { transform: translate(4px,4px); box-shadow: 2px 2px 0 #111; }
 #sintonizar:disabled { opacity: .6; cursor: wait; }
 #estado-carga {
   font: 700 14px/1.3 "Courier New", monospace;
