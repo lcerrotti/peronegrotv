@@ -115,5 +115,14 @@
     "anio": 1987,
     "sello": "PNTV Records",
     "director": "Una IA"
+  },
+  {
+    "archivo": "videos/video14.mp4",
+    "artista": "Ladri Depósito",
+    "cancion": "FanatiKo",
+    "album": "Fanáticos del Superávit",
+    "anio": 2025,
+    "sello": "PNTV Records",
+    "director": "Una IA"
   }
 ]
