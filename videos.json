@@ -133,5 +133,50 @@
     "anio": 1997,
     "sello": "PNTV Records",
     "director": "Una IA"
+  },
+  {
+    "archivo": "videos/video16.mp4",
+    "artista": "Luis Milei",
+    "cancion": "La pioladera nacional",
+    "album": "Libertad Avanza Unplugged",
+    "anio": 1983,
+    "sello": "PNTV Records",
+    "director": "Una IA"
+  },
+  {
+    "archivo": "videos/video17.mp4",
+    "artista": "Canción de Moda",
+    "cancion": "A los peronegros los pone como locas",
+    "album": "Hits del Ajuste",
+    "anio": 2000,
+    "sello": "PNTV Records",
+    "director": "Una IA"
+  },
+  {
+    "archivo": "videos/video18.mp4",
+    "artista": "GVP Orchestra",
+    "cancion": "Felices fiestas",
+    "album": "Navidad Sin Cepo",
+    "anio": 1992,
+    "sello": "PNTV Records",
+    "director": "Una IA"
+  },
+  {
+    "archivo": "videos/video19.mp4",
+    "artista": "Bernardo Joel",
+    "cancion": "Nosotros no empezamos la piolación",
+    "album": "Live at Tesoro Nacional",
+    "anio": 1989,
+    "sello": "PNTV Records",
+    "director": "Una IA"
+  },
+  {
+    "archivo": "videos/video20.mp4",
+    "artista": "La Piolencia",
+    "cancion": "Agárrate Kukita",
+    "album": "Retenciones del Alma",
+    "anio": 2004,
+    "sello": "PNTV Records",
+    "director": "Una IA"
   }
 ]
