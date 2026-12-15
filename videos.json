@@ -124,5 +124,14 @@
     "anio": 2025,
     "sello": "PNTV Records",
     "director": "Una IA"
+  },
+  {
+    "archivo": "videos/video15.mp4",
+    "artista": "Tan Piolica",
+    "cancion": "Piolación Mágica",
+    "album": "Dólar Blue Suede Shoes",
+    "anio": 1997,
+    "sello": "PNTV Records",
+    "director": "Una IA"
   }
 ]
