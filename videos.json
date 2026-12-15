@@ -178,5 +178,32 @@
     "anio": 2004,
     "sello": "PNTV Records",
     "director": "Una IA"
+  },
+  {
+    "archivo": "videos/video21.mp4",
+    "artista": "Los Piolmeras",
+    "cancion": "Soy peronegro",
+    "album": "Grandes Éxitos del Cepo",
+    "anio": 1999,
+    "sello": "PNTV Records",
+    "director": "Una IA"
+  },
+  {
+    "archivo": "videos/video22.mp4",
+    "artista": "Piolangelion",
+    "cancion": "Neón Polenta GVP",
+    "album": "Neón Génesis Superávit",
+    "anio": 1997,
+    "sello": "PNTV Records",
+    "director": "Una IA"
+  },
+  {
+    "archivo": "videos/video23.mp4",
+    "artista": "Luis Ponzi",
+    "cancion": "Des... ne... grito",
+    "album": "Unplugged en el Banco Central",
+    "anio": 2017,
+    "sello": "PNTV Records",
+    "director": "Una IA"
   }
 ]

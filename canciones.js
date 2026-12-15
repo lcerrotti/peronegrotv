@@ -4,6 +4,7 @@
 const PROMOS = [
   { titulo: "PRESENTACIÓN 1", archivo: "videos/promo1.mp4", poster: "assets/miniaturas/promo1.jpg" },
   { titulo: "PRESENTACIÓN 2", archivo: "videos/promo2.mp4", poster: "assets/miniaturas/promo2.jpg" },
+  { titulo: "PRESENTACIÓN 3", archivo: "videos/promo3.mp4", poster: "assets/miniaturas/promo3.jpg" },
 ];
 
 const $ = (s) => document.querySelector(s);
