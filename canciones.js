@@ -51,6 +51,7 @@ function armarGrilla() {
         <span class="num">${String(i + 1).padStart(2, "0")}</span>
         <span class="dur" hidden></span>
         <span class="play">▶</span>
+        <span class="stats" hidden></span>
         <div class="info">
           <div class="cancion"></div>
           <div class="artista"></div>
@@ -62,6 +63,7 @@ function armarGrilla() {
     li.querySelector(".artista").textContent = c.artista;
     li.querySelector(".album").textContent = [c.album, c.anio && `(${c.anio})`].filter(Boolean).join(" ");
     li.querySelector("button").addEventListener("click", () => abrir(i));
+    li.dataset.id = idDe(c.archivo);
     ol.append(li);
     // Duración, sin bajar el video entero
     const v = document.createElement("video");
@@ -104,6 +106,9 @@ function abrir(i) {
   document.title = `${c.cancion} · PeronegroTV`;
   tema.play().catch(() => {});
   lanzarBanner();
+  escuchado = 0; contado = false; ultimoT = 0;
+  modDatos.then((D) => D && D.pintarBoton($("#rep-like"), idDe(c.archivo)));
+  history.replaceState(null, "", "#" + idDe(c.archivo));
 }
 
 function cerrar() {
@@ -112,6 +117,7 @@ function cerrar() {
   banner.classList.remove("on");
   $("#reproductor").hidden = true;
   document.title = "Nuestras canciones · PeronegroTV";
+  history.replaceState(null, "", location.pathname);
 }
 
 document.querySelectorAll("[data-cerrar]").forEach((el) => el.addEventListener("click", cerrar));
@@ -125,6 +131,48 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "ArrowLeft" && e.shiftKey) abrir(actual - 1);
 });
 
+/* ---------- Me gusta y reproducciones ---------- */
+const idDe = (archivo) => archivo.split("/").pop().replace(/\.mp4$/i, "");
+const modDatos = import("./pntv-datos.js")
+  .then((D) => { D.conectarBoton($("#rep-like"), pintarStats); return D; })
+  .catch((e) => { console.warn("Sin me gusta:", e); $("#rep-like").hidden = true; return null; });
+
+// Cuenta una reproducción cuando el tema suma 30 s escuchados (no vale adelantar)
+const SEGUNDOS_PARA_CONTAR = 30;
+let escuchado = 0, contado = false, ultimoT = 0;
+tema.addEventListener("timeupdate", () => {
+  const t = tema.currentTime, dt = t - ultimoT;
+  ultimoT = t;
+  if (contado || tema.paused || dt <= 0 || dt > 1.5) return;
+  escuchado += dt;
+  if (escuchado >= SEGUNDOS_PARA_CONTAR) {
+    contado = true;
+    const c = canciones[actual];
+    modDatos.then((D) => D && D.reproduccion(idDe(c.archivo)).then(() => pintarStats(idDe(c.archivo))))
+      .catch((e) => console.warn("No se pudo contar:", e));
+  }
+});
+
+// "❤ 12 · ▶ 340" en cada tarjeta
+async function pintarStats(soloId) {
+  const D = await modDatos;
+  if (!D) return;
+  try { await D.contadores(); } catch (e) { return console.warn(e); }
+  document.querySelectorAll("#grilla li").forEach((li) => {
+    if (soloId && li.dataset.id !== soloId) return;
+    const d = D.datosDe(li.dataset.id), s = li.querySelector(".stats");
+    s.textContent = `❤ ${d.likes} · ▶ ${d.plays}`;
+    s.hidden = false;
+  });
+}
+
 fetch("videos.json", { cache: "no-store" })
   .then((r) => r.json())
-  .then((datos) => { canciones = datos; armarGrilla(); });
+  .then((datos) => {
+    canciones = datos;
+    armarGrilla();
+    pintarStats();
+    // canciones.html#video05 abre ese tema directamente (lo usa el ranking)
+    const i = canciones.findIndex((c) => "#" + idDe(c.archivo) === location.hash);
+    if (i >= 0) abrir(i);
+  });

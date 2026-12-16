@@ -84,6 +84,7 @@ async function sintonizar() {
       video.addEventListener("loadedmetadata", ok, { once: true });
     });
     mostrarCreditos(p);
+    pintarLike(p);
     armarProximos(i);
   }
   video.currentTime = Math.max(0, offset);
@@ -164,6 +165,20 @@ function cuadro() {
     banner.classList.toggle("on", enBanner);
   }
   requestAnimationFrame(cuadro);
+}
+
+/* ---------- Me gusta del tema que está sonando ---------- */
+
+const btnLike = $("#megusta");
+const modDatos = import("./pntv-datos.js")
+  .then((D) => { D.conectarBoton(btnLike); return D; })
+  .catch((e) => { console.warn("Sin me gusta:", e); return null; });
+
+async function pintarLike(p) {
+  const D = await modDatos;
+  if (!D) return;
+  btnLike.hidden = false;
+  D.pintarBoton(btnLike, D.idDe(p.archivo));
 }
 
 /* ---------- Estática de TV ---------- */

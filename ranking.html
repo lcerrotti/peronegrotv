@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Los 40 de PNTV · PeronegroTV</title>
+  <meta name="description" content="El ranking de los temas más escuchados y votados de PNTV · Peronegro Television.">
+  <meta property="og:title" content="Los 40 de PNTV · PeronegroTV">
+  <meta property="og:image" content="assets/fondo.jpg">
+  <link rel="icon" href="assets/logo-marca.png">
+  <link rel="stylesheet" href="canciones.css">
+  <link rel="stylesheet" href="ranking.css">
+</head>
+<body>
+  <header>
+    <a href="./" class="logo"><img src="assets/logo-marca.png" alt="PNTV"></a>
+    <h1 class="sticker titulo">LOS 40 DE <b>PNTV</b></h1>
+    <a href="canciones.html" class="sticker volver ranking">♪ NUESTRAS CANCIONES</a>
+    <a href="./" class="sticker volver">◀ VOLVER A LA TELE</a>
+  </header>
+
+  <main>
+    <p class="sticker reglas">❤ ME GUSTA = 5 PUNTOS · ▶ REPRODUCCIÓN = 1 PUNTO</p>
+    <p class="sticker aviso" id="aviso" hidden></p>
+    <ol class="ranking" id="ranking"></ol>
+  </main>
+
+  <footer>
+    <a href="https://x.com/lcerrottii" target="_blank" rel="noopener">@lcerrottii</a> · PNTV Records · Las flechas comparan con tu última visita
+  </footer>
+
+  <script type="module" src="ranking.js"></script>
+</body>
+</html>

@@ -21,10 +21,10 @@ html, body {
   padding-bottom: 6vh;
 }
 .botones { display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; }
-#sintonizar, #ir-canciones {
-  font: 900 clamp(20px, 3vw, 32px)/1 Impact, "Arial Black", sans-serif;
-  letter-spacing: .08em;
-  padding: .7em 1.6em;
+#sintonizar, #ir-canciones, #ir-ranking {
+  font: 900 clamp(15px, 2.2vw, 30px)/1 Impact, "Arial Black", sans-serif;
+  letter-spacing: .06em;
+  padding: .7em 1.2em;
   color: #111;
   background: #ffb21c;
   border: 4px solid #111;
@@ -32,9 +32,10 @@ html, body {
   cursor: pointer;
   transition: transform .1s, box-shadow .1s;
 }
+#ir-ranking { background: #0091d5; color: #fff; text-decoration: none; text-shadow: 2px 2px 0 #111; }
 #ir-canciones { background: #e01ee0; color: #fff; text-decoration: none; text-shadow: 2px 2px 0 #111; }
-#sintonizar:hover, #ir-canciones:hover { transform: translate(-2px,-2px); box-shadow: 8px 8px 0 #111; }
-#sintonizar:active, #ir-canciones:active { transform: translate(4px,4px); box-shadow: 2px 2px 0 #111; }
+#sintonizar:hover, #ir-canciones:hover, #ir-ranking:hover { transform: translate(-2px,-2px); box-shadow: 8px 8px 0 #111; }
+#sintonizar:active, #ir-canciones:active, #ir-ranking:active { transform: translate(4px,4px); box-shadow: 2px 2px 0 #111; }
 #sintonizar:disabled { opacity: .6; cursor: wait; }
 #estado-carga {
   font: 700 14px/1.3 "Courier New", monospace;
@@ -226,3 +227,23 @@ body.final #marca { opacity: 0; }
   #proximos { top: auto; bottom: 4%; right: 4%; width: 92%; max-height: 48%; }
   #banner { bottom: 18%; }
 }
+
+/* ---------- Me gusta ---------- */
+.megusta {
+  display: inline-flex; align-items: center; gap: .35em;
+  font: 400 15px/1 Impact, "Arial Black", sans-serif; letter-spacing: .05em;
+  background: #fff; color: #111;
+  border: 3px solid #111; box-shadow: 4px 4px 0 #111;
+  padding: .35em .65em; cursor: pointer;
+  transition: transform .1s, box-shadow .1s, background .2s;
+}
+.megusta:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 #111; }
+.megusta .corazon { color: #e01ee0; font-size: 1.15em; }
+.megusta .n:empty { display: none; }
+.megusta .n { background: #111; color: #fff; padding: .1em .4em; font: 700 .8em/1.2 "Courier New", monospace; }
+.megusta.ya { background: #e01ee0; color: #fff; text-shadow: 2px 2px 0 #111; cursor: default; }
+.megusta.ya .corazon { color: #fff; }
+.megusta.latido .corazon { animation: latido .6s ease; }
+@keyframes latido { 0%,100% { transform: scale(1); } 30% { transform: scale(1.8) rotate(-12deg); } 60% { transform: scale(.9); } }
+#megusta { position: absolute; top: 28px; left: 12px; z-index: 11; font-size: 13px; opacity: .9; }
+#megusta[hidden] { display: none; }

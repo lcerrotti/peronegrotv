@@ -1,0 +1,45 @@
+rules_version = '2';
+
+// Reglas de seguridad de PeronegroTV.
+// Pegar en Firebase: Firestore Database → Reglas → Publicar.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Contadores del ranking: cualquiera los lee; solo se puede sumar 1 a un único contador por vez.
+    match /stats/contadores {
+      allow read: if true;
+      allow create, update: if request.auth != null && sumaUno() && likeValido();
+    }
+
+    // Registro de "me gusta": uno por usuario anónimo y por tema. Nadie lo lee, cambia ni borra.
+    match /likes/{likeId} {
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['video'])
+        && request.resource.data.video is string
+        && request.resource.data.video.matches('video[0-9]{1,3}')
+        && likeId == request.auth.uid + '_' + request.resource.data.video;
+    }
+
+    // Cualquier otra cosa: prohibida (es lo que pasa por defecto).
+
+    function clave() { return request.resource.data.ultimo; }
+    function previo() { return resource == null ? {} : resource.data; }
+
+    // Cambia un solo contador (más el campo "ultimo") y lo sube exactamente en 1
+    function sumaUno() {
+      return clave() is string
+        && clave().matches('[pl]_video[0-9]{1,3}')
+        && request.resource.data.diff(previo()).affectedKeys().hasOnly([clave(), 'ultimo'])
+        && request.resource.data[clave()] == previo().get(clave(), 0) + 1;
+    }
+
+    // Un "me gusta" solo cuenta si en la misma operación se crea su registro y no existía antes
+    function rutaLike() {
+      return /databases/$(database)/documents/likes/$(request.auth.uid + '_' + clave().split('_')[1]);
+    }
+    function likeValido() {
+      return clave().matches('p_.*')
+        || (existsAfter(rutaLike()) && !exists(rutaLike()));
+    }
+  }
+}

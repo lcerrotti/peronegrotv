@@ -107,6 +107,15 @@ main { padding: 0 clamp(16px, 4vw, 48px) 40px; max-width: 1280px; margin: 0 auto
 .tarjeta .artista { font-weight: 800; font-size: 13px; text-transform: uppercase; margin-top: 4px; }
 .tarjeta .album { font-size: 12px; margin-top: 2px; opacity: .75; }
 
+.tarjeta .stats {
+  position: absolute; bottom: auto; right: 10px; top: 34px;
+  background: #e01ee0; color: #fff; border: 2px solid #111;
+  font: 700 11px/1 "Courier New", monospace; padding: 3px 5px;
+}
+.volver.ranking { background: #e01ee0; }
+.volver.ranking + .volver { margin-left: 0; }
+.rep-medio { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: center; }
+
 footer {
   text-align: center; padding: 24px 16px 40px;
   font: 700 12px/1.4 "Courier New", monospace; color: #fff; text-shadow: 1px 1px 0 #111;
@@ -159,3 +168,21 @@ footer a { color: #ffb21c; }
   .volver { margin-left: 0; }
   .rep-cerrar { top: -14px; right: -6px; }
 }
+
+/* ---------- Me gusta ---------- */
+.megusta {
+  display: inline-flex; align-items: center; gap: .35em;
+  font: 400 15px/1 Impact, "Arial Black", sans-serif; letter-spacing: .05em;
+  background: #fff; color: #111;
+  border: 3px solid #111; box-shadow: 4px 4px 0 #111;
+  padding: .35em .65em; cursor: pointer;
+  transition: transform .1s, box-shadow .1s, background .2s;
+}
+.megusta:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 #111; }
+.megusta .corazon { color: #e01ee0; font-size: 1.15em; }
+.megusta .n:empty { display: none; }
+.megusta .n { background: #111; color: #fff; padding: .1em .4em; font: 700 .8em/1.2 "Courier New", monospace; }
+.megusta.ya { background: #e01ee0; color: #fff; text-shadow: 2px 2px 0 #111; cursor: default; }
+.megusta.ya .corazon { color: #fff; }
+.megusta.latido .corazon { animation: latido .6s ease; }
+@keyframes latido { 0%,100% { transform: scale(1); } 30% { transform: scale(1.8) rotate(-12deg); } 60% { transform: scale(.9); } }
