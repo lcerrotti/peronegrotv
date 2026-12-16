@@ -88,3 +88,11 @@ Al principio de `canal.js`, en `CONFIG`, podés cambiar cuándo aparece y se va 
 ```powershell
 ffmpeg -ss 30 -i videos/video16.mp4 -frames:v 1 -vf "scale=480:270:force_original_aspect_ratio=increase,crop=480:270" assets/miniaturas/video16.jpg
 ```
+
+## Segundo depósito de videos
+
+El sitio principal llegó al límite de 1 GB de GitHub Pages. Desde el tema 26 en adelante, los videos
+viven en otro repositorio: **lcerrotti/pntv-videos2** (https://lcerrotti.github.io/pntv-videos2/).
+En `videos.json` esos temas usan la dirección completa, por ejemplo
+`"archivo": "https://lcerrotti.github.io/pntv-videos2/videos/video26.mp4"`.
+Las miniaturas siguen en `assets/miniaturas/` de este repo. Ese segundo depósito también tiene 1 GB.

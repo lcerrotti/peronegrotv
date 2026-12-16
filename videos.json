@@ -223,5 +223,50 @@
     "anio": 2000,
     "sello": "PNTV Records",
     "director": "Una IA"
+  },
+  {
+    "archivo": "https://lcerrotti.github.io/pntv-videos2/videos/video26.mp4",
+    "artista": "La Mancha de Piolando",
+    "cancion": "Fraude en la ciudad",
+    "album": "Cuadernos de Ruta",
+    "anio": 2018,
+    "sello": "PNTV Records",
+    "director": "Una IA"
+  },
+  {
+    "archivo": "https://lcerrotti.github.io/pntv-videos2/videos/video27.mp4",
+    "artista": "Iorio",
+    "cancion": "Ajeno al Kuka",
+    "album": "Peso Pesado del Ajuste",
+    "anio": 1994,
+    "sello": "PNTV Records",
+    "director": "Una IA"
+  },
+  {
+    "archivo": "https://lcerrotti.github.io/pntv-videos2/videos/video28.mp4",
+    "artista": "Whitepolent",
+    "cancion": "Es esto Piolar",
+    "album": "Polentasnake",
+    "anio": 1987,
+    "sello": "PNTV Records",
+    "director": "Una IA"
+  },
+  {
+    "archivo": "https://lcerrotti.github.io/pntv-videos2/videos/video29.mp4",
+    "artista": "Santanegro",
+    "cancion": "El begro me saltó el paredon",
+    "album": "Supernatural Superávit",
+    "anio": 1999,
+    "sello": "PNTV Records",
+    "director": "Una IA"
+  },
+  {
+    "archivo": "https://lcerrotti.github.io/pntv-videos2/videos/video30.mp4",
+    "artista": "Los Pioladores del Zodiaco",
+    "cancion": "Shonen Jump GVP",
+    "album": "La Saga del Superávit",
+    "anio": 1986,
+    "sello": "PNTV Records",
+    "director": "Una IA"
   }
 ]
