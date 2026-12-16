@@ -57,6 +57,10 @@ function armarGrilla() {
           <div class="artista"></div>
           <div class="album"></div>
         </div>
+      </button>
+      <button class="corazon" aria-label="Me gusta" hidden>
+        <svg viewBox="0 0 100 92" aria-hidden="true"><path d="M50 88C22 68 5 52 5 30 5 14 17 4 31 4c9 0 15 5 19 12 4-7 10-12 19-12 14 0 26 10 26 26 0 22-17 38-45 58z"/></svg>
+        <span class="cor-txt">ME<br>GUSTA</span>
       </button>`;
     li.querySelector("img").src = miniatura(c.archivo);
     li.querySelector(".cancion").textContent = c.cancion;
@@ -134,7 +138,7 @@ document.addEventListener("keydown", (e) => {
 /* ---------- Me gusta y reproducciones ---------- */
 const idDe = (archivo) => archivo.split("/").pop().replace(/\.mp4$/i, "");
 const modDatos = import("./pntv-datos.js")
-  .then((D) => { D.conectarBoton($("#rep-like"), pintarStats); return D; })
+  .then((D) => { D.conectarBoton($("#rep-like"), alGustar); return D; })
   .catch((e) => { console.warn("Sin me gusta:", e); $("#rep-like").hidden = true; return null; });
 
 // Cuenta una reproducción cuando el tema suma 30 s escuchados (no vale adelantar)
@@ -152,6 +156,49 @@ tema.addEventListener("timeupdate", () => {
       .catch((e) => console.warn("No se pudo contar:", e));
   }
 });
+
+// Corazón grande de cada tarjeta
+async function prepararCorazones() {
+  const D = await modDatos;
+  if (!D) return;
+  document.querySelectorAll("#grilla li").forEach((li) => {
+    const cor = li.querySelector(".corazon");
+    const id = li.dataset.id;
+    const pintar = () => {
+      const ya = D.yaMeGusta(id);
+      cor.classList.toggle("ya", ya);
+      cor.querySelector(".cor-txt").innerHTML = ya ? "TE<br>GUSTA" : "ME<br>GUSTA";
+      cor.setAttribute("aria-label", ya ? "Te gusta" : "Me gusta");
+    };
+    pintar();
+    cor.hidden = false;
+    cor.addEventListener("click", async (e) => {
+      e.stopPropagation();
+      if (D.yaMeGusta(id)) return;
+      cor.classList.add("ya", "pum");
+      cor.addEventListener("animationend", () => cor.classList.remove("pum"), { once: true });
+      try { await D.meGusta(id); } catch (err) { console.warn(err); }
+      pintar();
+      alGustar(id);
+    });
+  });
+}
+
+// Mantiene sincronizados el corazón de la tarjeta, el botón del reproductor y los números
+function alGustar(id) {
+  pintarStats(id);
+  const li = document.querySelector(`#grilla li[data-id="${id}"]`);
+  modDatos.then((D) => {
+    if (!D) return;
+    if (li) {
+      const cor = li.querySelector(".corazon");
+      cor.classList.toggle("ya", D.yaMeGusta(id));
+      cor.querySelector(".cor-txt").innerHTML = D.yaMeGusta(id) ? "TE<br>GUSTA" : "ME<br>GUSTA";
+    }
+    const rep = $("#rep-like");
+    if (rep.dataset.id === id) D.pintarBoton(rep, id);
+  });
+}
 
 // "❤ 12 · ▶ 340" en cada tarjeta
 async function pintarStats(soloId) {
@@ -171,6 +218,7 @@ fetch("videos.json", { cache: "no-store" })
   .then((datos) => {
     canciones = datos;
     armarGrilla();
+    prepararCorazones();
     pintarStats();
     // canciones.html#video05 abre ese tema directamente (lo usa el ranking)
     const i = canciones.findIndex((c) => "#" + idDe(c.archivo) === location.hash);
