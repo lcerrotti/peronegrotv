@@ -60,6 +60,27 @@ main { max-width: 980px; }
 .pts { background: #111; color: #fff; padding: 4px 6px; }
 .numeros .megusta { font-size: 13px; }
 
+/* Barra que se llena mientras dejás el mouse sobre el video (2 s) */
+.mini::after {
+  content: ""; position: absolute; left: 0; bottom: 0; height: 6px; width: 0;
+  background: #ffb21c; border-top: 2px solid #111;
+}
+.mini.cargando::after { width: 100%; transition: width 2s linear; }
+.mini.cargando .play { opacity: 1; }
+
+/* Popup del ranking */
+.rep-nav { justify-content: center; gap: 18px; }
+#rep-pos { background: #ffb21c; color: #111; font: 400 clamp(14px, 1.8vw, 20px)/1 Impact, "Arial Black", sans-serif; letter-spacing: .04em; }
+.sonido {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-2deg);
+  background: #e01ee0; color: #fff; cursor: pointer;
+  font: 400 clamp(18px, 2.6vw, 30px)/1 Impact, "Arial Black", sans-serif; letter-spacing: .05em;
+  text-shadow: 2px 2px 0 #111;
+  animation: titilar-sonido 1.2s ease-in-out infinite;
+}
+.sonido[hidden] { display: none; }
+@keyframes titilar-sonido { 50% { transform: translate(-50%, -50%) rotate(2deg) scale(1.06); } }
+
 @media (max-width: 700px) {
   .fila { grid-template-columns: 44px 1fr auto; grid-template-areas: "pos mini mini" "mov datos numeros"; gap: 8px 10px; }
   .pos { grid-area: pos; } .mov { grid-area: mov; } .mini { grid-area: mini; }

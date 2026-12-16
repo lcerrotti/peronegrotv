@@ -29,6 +29,30 @@
     <a href="https://x.com/lcerrottii" target="_blank" rel="noopener">@lcerrottii</a> · PNTV Records · Las flechas comparan con tu última visita
   </footer>
 
+  <!-- Popup con el tema (en PC, al dejar el mouse 2 s sobre un video) -->
+  <div id="reproductor" hidden>
+    <div class="rep-fondo" data-cerrar></div>
+    <div class="rep-caja">
+      <button class="rep-cerrar sticker" data-cerrar aria-label="Cerrar">✕</button>
+      <div class="rep-pantalla">
+        <video id="tema" controls playsinline></video>
+        <div id="banner">
+          <div class="b-artista"></div>
+          <div class="b-cancion"></div>
+          <div class="b-album"></div>
+          <div class="b-sello"></div>
+          <div class="b-director"></div>
+        </div>
+        <img class="rep-marca" src="assets/logo-marca.png" alt="">
+        <button class="sticker sonido" id="sonido" hidden>🔊 ACTIVAR SONIDO</button>
+      </div>
+      <div class="rep-nav">
+        <span id="rep-pos" class="sticker"></span>
+        <button id="rep-like" class="megusta"><span class="corazon">❤</span> <span class="txt">ME GUSTA</span> <b class="n"></b></button>
+      </div>
+    </div>
+  </div>
+
   <script type="module" src="ranking.js"></script>
 </body>
 </html>

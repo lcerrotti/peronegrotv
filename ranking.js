@@ -54,6 +54,7 @@ async function armar() {
 
     const li = document.createElement("li");
     li.className = pos === 1 ? "fila uno" : "fila";
+    li.dataset.id = f.id;
     li.style.animationDelay = `${Math.min(k, 20) * 0.04}s`;
     li.innerHTML = `
       <span class="pos">${pos}</span>
@@ -69,6 +70,7 @@ async function armar() {
         <span class="pts">${f.pts} PTS</span>
       </div>`;
     li.querySelector(".mini").href = `canciones.html#${f.id}`;
+    prepararHover(li.querySelector(".mini"), f, pos);
     li.querySelector("img").src = miniatura(f.c.archivo);
     li.querySelector(".cancion").textContent = f.c.cancion;
     li.querySelector(".artista").textContent = f.c.artista;
@@ -83,5 +85,104 @@ async function armar() {
 
   localStorage.setItem(CLAVE_PREVIO, JSON.stringify(ahora));
 }
+
+/* ---------- Popup al dejar el mouse 2 s sobre un video (solo PC) ---------- */
+const ES_PC = matchMedia("(hover: hover) and (pointer: fine)").matches;
+const ESPERA_HOVER = 2000;
+const tema = $("#tema");
+const banner = $("#banner");
+let D = null, abierto = null, timerBanner = null;
+let escuchado = 0, contado = false, ultimoT = 0;
+
+function prepararHover(mini, f, pos) {
+  if (!ES_PC) return;
+  let timer = null;
+  mini.addEventListener("mouseenter", () => {
+    mini.classList.add("cargando");
+    timer = setTimeout(() => { mini.classList.remove("cargando"); abrir(f, pos); }, ESPERA_HOVER);
+  });
+  mini.addEventListener("mouseleave", () => {
+    clearTimeout(timer);
+    mini.classList.remove("cargando");
+  });
+}
+
+async function abrir(f, pos) {
+  D ??= await import("./pntv-datos.js");
+  abierto = f;
+  const c = f.c;
+  banner.querySelector(".b-artista").textContent = c.artista || "";
+  banner.querySelector(".b-cancion").textContent = c.cancion || "";
+  banner.querySelector(".b-album").textContent = [c.album, c.anio && `(${c.anio})`].filter(Boolean).join(" ");
+  banner.querySelector(".b-sello").textContent = c.sello || "";
+  banner.querySelector(".b-director").textContent = c.director || "";
+  banner.querySelectorAll("div").forEach((d) => (d.style.display = d.textContent ? "" : "none"));
+  $("#rep-pos").textContent = `#${pos} EN LOS 40 DE PNTV`;
+  D.pintarBoton($("#rep-like"), f.id);
+  escuchado = 0; contado = false; ultimoT = 0;
+
+  tema.src = c.archivo;
+  tema.muted = false;
+  $("#sonido").hidden = true;
+  $("#reproductor").hidden = false;
+  document.title = `${c.cancion} · PeronegroTV`;
+  try {
+    await tema.play();
+  } catch {
+    // El navegador no deja sonar sin un clic previo: arranca muteado y ofrecemos el sonido
+    tema.muted = true;
+    tema.play().catch(() => {});
+    $("#sonido").hidden = false;
+  }
+  clearTimeout(timerBanner);
+  banner.classList.remove("on");
+  setTimeout(() => banner.classList.add("on"), 150);
+  timerBanner = setTimeout(() => banner.classList.remove("on"), 8000);
+}
+
+function cerrar() {
+  tema.pause();
+  tema.removeAttribute("src"); tema.load();
+  banner.classList.remove("on");
+  $("#reproductor").hidden = true;
+  abierto = null;
+  document.title = "Los 40 de PNTV · PeronegroTV";
+}
+
+$("#sonido").addEventListener("click", () => { tema.muted = false; $("#sonido").hidden = true; });
+tema.addEventListener("volumechange", () => { if (!tema.muted) $("#sonido").hidden = true; });
+document.querySelectorAll("[data-cerrar]").forEach((el) => el.addEventListener("click", cerrar));
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && abierto) cerrar(); });
+tema.addEventListener("ended", cerrar);
+
+// Me gusta desde el popup: actualiza también la fila del ranking
+import("./pntv-datos.js").then((mod) => {
+  D = mod;
+  D.conectarBoton($("#rep-like"), (id) => {
+    const li = document.querySelector(`.fila[data-id="${id}"]`);
+    if (!li) return;
+    D.pintarBoton(li.querySelector(".megusta"), id);
+    li.querySelector(".pts").textContent = `${D.puntos(D.datosDe(id))} PTS`;
+  });
+});
+
+// Igual que en Nuestras canciones: 30 s escuchados (con sonido) suman una reproducción
+tema.addEventListener("timeupdate", () => {
+  const t = tema.currentTime, dt = t - ultimoT;
+  ultimoT = t;
+  if (contado || !abierto || tema.paused || tema.muted || dt <= 0 || dt > 1.5) return;
+  escuchado += dt;
+  if (escuchado >= 30) {
+    contado = true;
+    const f = abierto;
+    D.reproduccion(f.id).then(() => {
+      const li = document.querySelector(`.fila[data-id="${f.id}"]`);
+      if (!li) return;
+      const d = D.datosDe(f.id);
+      li.querySelector(".plays").textContent = `▶ ${d.plays}`;
+      li.querySelector(".pts").textContent = `${D.puntos(d)} PTS`;
+    }).catch((e) => console.warn("No se pudo contar:", e));
+  }
+});
 
 armar();
