@@ -225,8 +225,12 @@ function formatoDuracion(s) {
 const boton = $("#sintonizar");
 boton.disabled = true;
 
+// Modo para transmitir con OBS: .../peronegrotv/?vivo arranca solo, sin la pantalla de entrada
+const MODO_VIVO = new URLSearchParams(location.search).has("vivo");
+if (MODO_VIVO) document.body.classList.add("modo-vivo");
+
 cargar()
-  .then(() => { boton.disabled = false; })
+  .then(() => { boton.disabled = false; if (MODO_VIVO) boton.click(); })
   .catch((e) => { $("#estado-carga").textContent = "Error: " + e.message; console.error(e); });
 
 boton.addEventListener("click", async () => {
