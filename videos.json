@@ -205,5 +205,14 @@
     "anio": 2017,
     "sello": "PNTV Records",
     "director": "Una IA"
+  },
+  {
+    "archivo": "videos/video24.mp4",
+    "artista": "Ciro y los Kukas",
+    "cancion": "Piolaré, piolarás, piolará otra vez",
+    "album": "Ajuste y Después",
+    "anio": 2008,
+    "sello": "PNTV Records",
+    "director": "Una IA"
   }
 ]
