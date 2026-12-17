@@ -96,3 +96,24 @@ viven en otro repositorio: **lcerrotti/pntv-videos2** (https://lcerrotti.github.
 En `videos.json` esos temas usan la dirección completa, por ejemplo
 `"archivo": "https://lcerrotti.github.io/pntv-videos2/videos/video26.mp4"`.
 Las miniaturas siguen en `assets/miniaturas/` de este repo. Ese segundo depósito también tiene 1 GB.
+
+## Ritmo Piolador (el juego)
+`ritmo.html` es el juego de ritmo: se elige tema y dificultad y se juega en pantalla completa
+(PC con las teclas D F J K, celular tocando los carriles).
+
+Las notas de cada tema están en `notas/videoNN.json` y se generan solas a partir del audio:
+
+```
+python herramientas/generar_notas.py video33 video34
+```
+
+Eso escribe las notas en fácil, normal y difícil, y agrega el tema al menú (`notas/lista.json`).
+Tarda un par de segundos por tema y solo usa numpy, scipy y ffmpeg.
+Cada vez que se sube un tema nuevo hay que correrlo. Si se cambia un video ya subido
+(recorte, otra compresión), hay que volver a generar sus notas.
+
+En el juego, `-` y `+` corren las notas de a 10 ms por si el sonido llega tarde (auriculares Bluetooth).
+
+## Mi Wrapped
+`wrapped.html` arma el resumen del año de cada persona con lo que escuchó en ese navegador
+(`historial.js` lo guarda en el navegador; no se sube a ningún lado).

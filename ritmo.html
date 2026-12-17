@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ritmo Piolador · PeronegroTV</title>
+  <meta name="description" content="Tocá los temas de PNTV al ritmo. ¿Sos un Superavitario del Ritmo?">
+  <meta property="og:title" content="Ritmo Piolador · PeronegroTV">
+  <meta property="og:image" content="https://lcerrotti.github.io/peronegrotv/assets/fondo.jpg">
+  <meta name="theme-color" content="#c210c8">
+  <link rel="icon" href="assets/logo-marca.png">
+  <link rel="stylesheet" href="ritmo.css">
+</head>
+<body>
+  <!-- Menú: elegir dificultad y tema -->
+  <div id="menu">
+    <header>
+      <a href="./" class="logo"><img src="assets/logo-marca.png" alt="PNTV"></a>
+      <h1 class="sticker titulo">RITMO <b>PIOLADOR</b></h1>
+      <a href="canciones.html" class="sticker volver rosa">♪ CANCIONES</a>
+      <a href="./" class="sticker volver">◀ VOLVER A LA TELE</a>
+    </header>
+    <main>
+      <div class="intro">
+        <p class="globo">
+          Tocá las notas cuando llegan a la línea.<br>
+          <b>PC:</b> teclas <kbd>D</kbd> <kbd>F</kbd> <kbd>J</kbd> <kbd>K</kbd> ·
+          <b>Celular:</b> tocá cada carril.
+        </p>
+        <div class="dificultad" id="dificultad">
+          <button class="sticker" data-dif="facil">FÁCIL</button>
+          <button class="sticker" data-dif="normal">NORMAL</button>
+          <button class="sticker" data-dif="dificil">DIFÍCIL</button>
+        </div>
+      </div>
+      <h2 class="sticker subtitulo">ELEGÍ UN TEMA</h2>
+      <ol class="grilla" id="temas"></ol>
+    </main>
+  </div>
+
+  <!-- Juego en pantalla completa -->
+  <div id="juego" hidden>
+    <video id="vid" playsinline preload="auto"></video>
+    <div class="oscuro"></div>
+    <canvas id="pista"></canvas>
+    <div id="hud">
+      <div id="puntos">0</div>
+      <div id="barra"><i></i></div>
+      <button id="btn-pausa" aria-label="Pausa">❚❚</button>
+    </div>
+    <div id="cartel" hidden></div>
+    <div id="pausa" class="capa" hidden>
+      <div class="caja">
+        <h2 class="sticker">PAUSA</h2>
+        <button class="sticker" id="seguir">▶ SEGUIR</button>
+        <button class="sticker" id="reiniciar">↺ REINICIAR</button>
+        <button class="sticker" id="salir">✕ SALIR</button>
+        <p class="ayuda">Si las notas te llegan corridas del sonido, ajustá con <kbd>-</kbd> y <kbd>+</kbd> mientras jugás.</p>
+      </div>
+    </div>
+    <div id="resultado" class="capa" hidden>
+      <div class="caja">
+        <div id="r-nota">S</div>
+        <h2 id="r-frase" class="sticker"></h2>
+        <div id="r-record" class="sticker" hidden>¡NUEVO RÉCORD!</div>
+        <div id="r-puntos"></div>
+        <ul id="r-detalle"></ul>
+        <div class="botonera">
+          <button class="sticker" id="r-otra">↺ OTRA VEZ</button>
+          <button class="sticker" id="r-menu">♪ ELEGIR TEMA</button>
+          <button class="sticker azul" id="r-x">𝕏 COMPARTIR</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="ritmo.js"></script>
+</body>
+</html>
