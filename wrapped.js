@@ -330,9 +330,9 @@ function escIntro(t) {
 
 function escMinutos(t) {
   fondo(t, C.azul, "#22a9ea", W / 2, H * 0.4);
+  estrella(W / 2, 470, 260 * easeBack((t - 0.2) / 0.5), C.ama, t * 0.3, 16);
   texto("ESCUCHASTE", W / 2, 230, 92, { color: C.bla, escala: easeBack(t / 0.5), rot: -0.04 });
   const valor = Math.round(W_.m * easeOut((t - 0.3) / 1.6));
-  estrella(W / 2, 470, 260 * easeBack((t - 0.2) / 0.5), C.ama, t * 0.3, 16);
   texto(valor.toLocaleString("es-AR"), W / 2, 478, valor >= 1000 ? 170 : 220, { color: C.bla, grosor: 28, sombra: 12, escala: easeBack((t - 0.3) / 0.5) });
   texto("MINUTOS", W / 2, 790, 130, { color: C.ama, rot: 0.03, escala: easeBack((t - 0.8) / 0.4) });
   texto("DE PIOLADA", W / 2, 910, 100, { color: C.bla, rot: -0.03, escala: easeBack((t - 1.0) / 0.4) });
@@ -395,9 +395,9 @@ function escTop5(t) {
 function escPersonalidad(t) {
   fondo(t, C.mag, C.rosa, W / 2, 560);
   const [nombre, desc] = PERSONALIDADES[W_.p];
+  estrella(W / 2, 560, 300 * easeBack((t - 0.5) / 0.5), C.ama, -t * 0.25, 18);
   texto("TU PERSONALIDAD", W / 2, 190, 84, { color: C.bla, escala: easeBack(t / 0.45), rot: -0.03 });
   texto("PNTV", W / 2, 290, 100, { color: C.ama, escala: easeBack((t - 0.2) / 0.45), rot: 0.03 });
-  estrella(W / 2, 560, 300 * easeBack((t - 0.5) / 0.5), C.ama, -t * 0.25, 18);
   const { lineas, tam } = partir(nombre, 470, 110, 3);
   const y0 = 560 - ((lineas.length - 1) * tam * 1.02) / 2;
   lineas.forEach((l, i) => texto(l, W / 2, y0 + i * tam * 1.02, tam, { color: C.bla, escala: easeBack((t - 0.8 - i * 0.12) / 0.4), rot: -0.04 }));
