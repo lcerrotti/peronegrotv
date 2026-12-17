@@ -229,6 +229,11 @@ boton.disabled = true;
 const MODO_VIVO = new URLSearchParams(location.search).has("vivo");
 if (MODO_VIVO) document.body.classList.add("modo-vivo");
 
+// Historial personal para el Wrapped (no cuenta la tele que se transmite por OBS)
+if (!MODO_VIVO && window.PNTVHistorial) {
+  PNTVHistorial.seguir(video, () => programacion[actual] && programacion[actual].archivo.split("/").pop().replace(/\.mp4$/i, ""));
+}
+
 cargar()
   .then(() => { boton.disabled = false; if (MODO_VIVO) boton.click(); })
   .catch((e) => { $("#estado-carga").textContent = "Error: " + e.message; console.error(e); });

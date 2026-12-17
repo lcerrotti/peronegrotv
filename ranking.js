@@ -93,6 +93,7 @@ const tema = $("#tema");
 const banner = $("#banner");
 let D = null, abierto = null, timerBanner = null;
 let escuchado = 0, contado = false, ultimoT = 0;
+window.PNTVHistorial?.seguir(tema, () => abierto && abierto.id);
 
 function prepararHover(mini, f, pos) {
   if (!ES_PC) return;

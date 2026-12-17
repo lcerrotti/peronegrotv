@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mi Wrapped · PeronegroTV</title>
+  <meta name="description" content="Tu año en PNTV: tus minutos de piolada, tu tema #1 y tu personalidad PNTV.">
+  <meta property="og:title" content="Mi Wrapped PNTV">
+  <meta property="og:description" content="Mirá mis minutos de piolada, mi tema #1 y mi personalidad PNTV. ¿Y vos? #GVP2027">
+  <meta property="og:image" content="https://lcerrotti.github.io/peronegrotv/assets/wrapped-og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://lcerrotti.github.io/peronegrotv/assets/wrapped-og.jpg">
+  <link rel="icon" href="assets/logo-marca.png">
+  <link rel="stylesheet" href="wrapped.css">
+</head>
+<body>
+  <header>
+    <a href="./" class="logo"><img src="assets/logo-marca.png" alt="PNTV"></a>
+    <h1 class="sticker titulo">MI <b>WRAPPED</b></h1>
+    <a href="ranking.html" class="sticker volver">★ LOS 40</a>
+    <a href="./" class="sticker volver">◀ VOLVER A LA TELE</a>
+  </header>
+
+  <main>
+    <div class="escenario">
+      <canvas id="lienzo" width="720" height="1280"></canvas>
+      <button id="play" class="sticker grande">▶ VER MI WRAPPED</button>
+    </div>
+
+    <aside class="panel">
+      <p id="amigo" class="globo" hidden>Este es el Wrapped de alguien que te lo pasó. <a href="wrapped.html">¡Mirá el tuyo!</a></p>
+      <div id="vacio" class="globo" hidden>
+        <b>¡Todavía no tenés Wrapped!</b><br>
+        Tu Wrapped se arma con los temas que escuchás desde este navegador.
+        Mirá la tele o escuchá unos temas y volvé.
+        <div class="acciones">
+          <a class="sticker" href="./">▶ SINTONIZAR</a>
+          <a class="sticker" href="canciones.html">♪ CANCIONES</a>
+        </div>
+      </div>
+      <div id="acciones" class="acciones columna" hidden>
+        <button class="sticker" id="otra-vez">↺ VER DE NUEVO</button>
+        <button class="sticker amarillo" id="bajar-imagen">⬇ DESCARGAR IMAGEN</button>
+        <button class="sticker azul" id="compartir-x">𝕏 COMPARTIR EN X</button>
+        <button class="sticker" id="copiar">🔗 COPIAR LINK</button>
+        <button class="sticker" id="compartir" hidden>📤 COMPARTIR</button>
+      </div>
+      <p class="privado">🔒 Tu historial se guarda solo en tu navegador. No se sube a ningún lado.</p>
+    </aside>
+  </main>
+
+  <script src="historial.js"></script>
+  <script src="wrapped.js"></script>
+</body>
+</html>

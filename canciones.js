@@ -137,6 +137,7 @@ document.addEventListener("keydown", (e) => {
 });
 
 /* ---------- Me gusta y reproducciones ---------- */
+window.PNTVHistorial?.seguir(tema, () => canciones[actual] && idDe(canciones[actual].archivo));
 const idDe = (archivo) => archivo.split("/").pop().replace(/\.mp4$/i, "");
 const modDatos = import("./pntv-datos.js")
   .then((D) => { D.conectarBoton($("#rep-like"), alGustar); return D; })
