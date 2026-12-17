@@ -1,4 +1,4 @@
-/* PeronegroTV · Ritmo Piolador
+/* PeronegroTV · Santy Hero (juego de ritmo)
    Las notas de cada tema salen de notas/videoNN.json (las arma herramientas/generar_notas.py).
    El reloj del juego es el propio video, así las notas siempre van en sincronía con el sonido. */
 
@@ -23,6 +23,7 @@ const NOTAS_FINALES = [ // [mínimo %, nota, frase]
 ];
 const NOMBRE_DIF = { facil: "FÁCIL", normal: "NORMAL", dificil: "DIFÍCIL" };
 
+const mmss = (s) => (isFinite(s) ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}` : "0:00");
 const idDe = (archivo) => archivo.split("/").pop().replace(/\.mp4$/i, "");
 const miniatura = (archivo) => "assets/miniaturas/" + idDe(archivo) + ".jpg";
 
@@ -98,7 +99,7 @@ async function empezar(tema) {
   pantallaCompleta();               // tiene que ir pegado al toque del usuario
   ocultarCapas();
   cartel("CARGANDO…", true);
-  const datos = await fetch(`notas/${id}.json`).then((r) => r.json());
+  const datos = await fetch(`notas/${id}.json`, { cache: "no-cache" }).then((r) => r.json());
   partida = {
     tema, id,
     llegada: LLEGADA[dificultad],
@@ -184,7 +185,7 @@ $("#r-otra").addEventListener("click", () => empezar(partida.tema));
 $("#r-menu").addEventListener("click", salir);
 $("#r-x").addEventListener("click", () => {
   const r = partida.resultado;
-  const txt = `Saqué ${r.nota} con ${partida.puntos.toLocaleString("es-AR")} puntos en "${partida.tema.cancion}" (${NOMBRE_DIF[dificultad]}) en el Ritmo Piolador de PNTV 🎸\n${r.frase} ¿Me superás?\n#GVP2027`;
+  const txt = `Saqué ${r.nota} con ${partida.puntos.toLocaleString("es-AR")} puntos en "${partida.tema.cancion}" (${NOMBRE_DIF[dificultad]}) en el Santy Hero de PNTV 🎸\n${r.frase} ¿Me superás?\n#GVP2027`;
   const url = location.origin + location.pathname;
   window.open("https://x.com/intent/post?text=" + encodeURIComponent(txt) + "&url=" + encodeURIComponent(url), "_blank", "noopener");
 });
@@ -379,7 +380,7 @@ function dibujar() {
       const prog = 1 - falta / p.llegada;
       const y = yDe(prog);
       if (y > h + 60 || y < 0) continue;
-      const r = (anchoEn(y) / CARRILES) * 0.34;
+      const r = Math.max(0.5, (anchoEn(y) / CARRILES) * 0.34); // nunca negativo (bordes de la pista)
       const x = xCarril(n.c, y);
       ctx.globalAlpha = n.estado === 2 ? 0.35 : 1;
       ctx.beginPath(); ctx.arc(x + r * 0.12, y + r * 0.16, r, 0, Math.PI * 2); ctx.fillStyle = "#111"; ctx.fill();
@@ -402,6 +403,7 @@ function dibujar() {
     }
     $("#puntos").textContent = p.puntos.toLocaleString("es-AR");
     $("#barra i").style.width = `${Math.min(100, (vid.currentTime / (vid.duration || 1)) * 100)}%`;
+    $("#tiempo").textContent = `${mmss(vid.currentTime)} / ${mmss(vid.duration)}`;
   }
 
   // Efectos

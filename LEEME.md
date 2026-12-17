@@ -97,18 +97,27 @@ En `videos.json` esos temas usan la dirección completa, por ejemplo
 `"archivo": "https://lcerrotti.github.io/pntv-videos2/videos/video26.mp4"`.
 Las miniaturas siguen en `assets/miniaturas/` de este repo. Ese segundo depósito también tiene 1 GB.
 
-## Ritmo Piolador (el juego)
+## Santy Hero (el juego)
 `ritmo.html` es el juego de ritmo: se elige tema y dificultad y se juega en pantalla completa
 (PC con las teclas D F J K, celular tocando los carriles).
 
-Las notas de cada tema están en `notas/videoNN.json` y se generan solas a partir del audio:
+Las notas de cada tema están en `notas/videoNN.json` y se generan solas a partir del audio,
+en dos pasos:
 
 ```
+python herramientas/separar.py video33 video34
 python herramientas/generar_notas.py video33 video34
 ```
 
-Eso escribe las notas en fácil, normal y difícil, y agrega el tema al menú (`notas/lista.json`).
-Tarda un par de segundos por tema y solo usa numpy, scipy y ffmpeg.
+1. `separar.py` divide el tema en batería, bajo, voz y resto con Demucs (usa la placa de video,
+   unos segundos por tema). Las pistas quedan en `separado/` (no se sube a GitHub).
+2. `generar_notas.py` arma las notas: caen en los golpes que más se escuchan en la canción, y el
+   carril lo decide el instrumento (1 bombo y bajo, 2 redoblante, 3 voz, 4 guitarra y resto).
+   Escribe fácil, normal y difícil, y agrega el tema al menú (`notas/lista.json`).
+   Si un tema no está separado, el carril sale de la banda de frecuencia.
+
+Necesita PyTorch con CUDA y Demucs (`pip install demucs`). Con `todos` en vez de los videos
+procesa el catálogo entero.
 Cada vez que se sube un tema nuevo hay que correrlo. Si se cambia un video ya subido
 (recorte, otra compresión), hay que volver a generar sus notas.
 

@@ -134,6 +134,11 @@ main { padding: 0 clamp(16px, 4vw, 48px) 40px; max-width: 1280px; margin: 0 auto
   position: absolute; top: 0; left: 0; right: 0; height: 7px; background: rgba(0,0,0,.5);
 }
 #barra i { display: block; height: 100%; width: 0; background: #ff3fd2; }
+#tiempo {
+  position: absolute; left: 50%; bottom: max(8px, env(safe-area-inset-bottom)); translate: -50% 0;
+  font: 900 13px/1 "Courier New", monospace; letter-spacing: .05em;
+  color: #fff; background: rgba(0,0,0,.55); padding: 4px 8px;
+}
 #btn-pausa {
   position: absolute; top: max(12px, env(safe-area-inset-top)); right: 14px;
   pointer-events: auto;
@@ -211,3 +216,4 @@ main { padding: 0 clamp(16px, 4vw, 48px) 40px; max-width: 1280px; margin: 0 auto
   .caja button { min-width: 200px; }
   #r-detalle { font-size: 12px; }
 }
+
